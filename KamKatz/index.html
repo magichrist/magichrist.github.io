@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>KamKatz — CCTV &amp; IP Camera Security Assessment Framework</title>
+  <meta name="description" content="KamKatz is an open-source CCTV assessment framework for IP cameras, NVRs and DVRs — network discovery, fingerprinting, vulnerability correlation, traffic capture and replay, and firmware analysis. Sharpened for Hikvision, Dahua, Tiandy, Uniview and other camera vendors.">
+  <meta name="keywords" content="KamKatz, CCTV assessment, IP camera security, NVR security, DVR security, camera pentesting, Hikvision, Dahua, Tiandy, Uniview, XiongMai, ONVIF, RTSP, vulnerability assessment, firmware analysis, traffic capture, Python, offensive security, Magichrist">
+  <meta name="author" content="Magichrist">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="theme-color" content="#0a0f14">
+  <link rel="canonical" href="https://magichrist.github.io/KamKatz/">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Magichrist">
+  <meta property="og:title" content="KamKatz — CCTV &amp; IP Camera Security Assessment Framework">
+  <meta property="og:description" content="Discover, fingerprint, assess and replay IP cameras, NVRs and DVRs — vulnerability correlation, bounded traffic capture, offline replay and firmware analysis, sharpened for Hikvision, Dahua and more.">
+  <meta property="og:url" content="https://magichrist.github.io/KamKatz/">
+  <meta property="og:image" content="https://magichrist.github.io/og-image.svg">
+  <meta property="og:image:alt" content="KamKatz — CCTV and IP camera assessment framework by Magichrist">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="KamKatz — CCTV &amp; IP Camera Security Assessment Framework">
+  <meta name="twitter:description" content="Assess IP cameras, NVRs and DVRs from one CLI/TUI: discovery, fingerprinting, vulnerability checks, traffic capture/replay and firmware analysis.">
+  <meta name="twitter:image" content="https://magichrist.github.io/og-image.svg">
+  <meta name="twitter:image:alt" content="KamKatz — CCTV and IP camera assessment framework by Magichrist">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://magichrist.github.io/KamKatz/#software",
+        "name": "KamKatz",
+        "alternateName": "KamKatz CCTV Assessment Framework",
+        "description": "Open-source Python CLI/TUI for authorized assessment of IP cameras, NVRs and DVRs: discovery, fingerprinting, vulnerability correlation, traffic capture and analysis, replay, firmware analysis and evidence.",
+        "url": "https://magichrist.github.io/KamKatz/",
+        "downloadUrl": "https://github.com/magichrist/KamKatz",
+        "codeRepository": "https://github.com/magichrist/KamKatz",
+        "applicationCategory": "SecurityApplication",
+        "operatingSystem": "Windows, macOS, Linux",
+        "softwareRequirements": "Python 3.10+",
+        "programmingLanguage": "Python",
+        "license": "https://opensource.org/licenses/MIT",
+        "author": { "@id": "https://magichrist.github.io/#person" },
+        "publisher": { "@id": "https://magichrist.github.io/#person" },
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "keywords": "CCTV assessment, IP camera security, NVR, DVR, Hikvision, Dahua, ONVIF, RTSP, firmware analysis, penetration testing"
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://magichrist.github.io/KamKatz/#webpage",
+        "url": "https://magichrist.github.io/KamKatz/",
+        "name": "KamKatz — CCTV & IP Camera Security Assessment Framework",
+        "isPartOf": { "@id": "https://magichrist.github.io/#website" },
+        "about": { "@id": "https://magichrist.github.io/KamKatz/#software" },
+        "description": "KamKatz is an open-source CCTV assessment framework for IP cameras, NVRs and DVRs — discovery, fingerprinting, vulnerability correlation, traffic capture and replay, and firmware analysis."
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://magichrist.github.io/KamKatz/#breadcrumb",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Magichrist", "item": "https://magichrist.github.io/" },
+          { "@type": "ListItem", "position": 2, "name": "Projects", "item": "https://magichrist.github.io/#projects" },
+          { "@type": "ListItem", "position": 3, "name": "KamKatz", "item": "https://magichrist.github.io/KamKatz/" }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.6;
+      margin: 0;
+      padding: 2rem;
+      background: #0a0f14;
+      color: #e5e7eb;
+    }
+    main {
+      max-width: 860px;
+      margin: auto;
+    }
+    h1, h2 {
+      color: #f8fafc;
+    }
+    h1 {
+      font-size: 2.4rem;
+      margin-bottom: 0.4rem;
+    }
+    .tagline {
+      color: #2dd4bf;
+      font-size: 1.1rem;
+      margin: 0 0 2rem;
+    }
+    a {
+      color: #2dd4bf;
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+    .breadcrumb {
+      font-size: 0.9rem;
+      margin-bottom: 1.5rem;
+    }
+    .breadcrumb ol {
+      list-style: none;
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin: 0;
+      padding: 0;
+      color: #9ca3af;
+    }
+    .breadcrumb li:not(:last-child)::after {
+      content: "›";
+      margin-left: 0.5rem;
+      color: #6b7280;
+    }
+    .cta {
+      margin: 1.5rem 0;
+      padding: 1rem;
+      background: #071114;
+      border-left: 4px solid #2dd4bf;
+    }
+    .cta code {
+      color: #fbbf24;
+    }
+    .links {
+      margin: 1.5rem 0;
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .links a {
+      padding: 0.6rem 1.2rem;
+      background: #071114;
+      border: 1px solid #2dd4bf;
+      border-radius: 8px;
+      font-weight: 600;
+      transition: background 0.2s;
+    }
+    .links a:hover {
+      background: #2dd4bf1a;
+      text-decoration: none;
+    }
+    ul {
+      padding-left: 1.3rem;
+    }
+    li {
+      margin-bottom: 0.35rem;
+    }
+    .badge {
+      display: inline-block;
+      padding: 0.15rem 0.6rem;
+      border-radius: 4px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-right: 0.5rem;
+      margin-bottom: 0.5rem;
+    }
+    .badge-python { background: #2dd4bf; color: #04211d; }
+    .badge-tui { background: #38bdf8; color: #082f49; }
+    .badge-cctv { background: #fbbf24; color: #451a03; }
+    .badge-license { background: #6bcb77; color: #052e16; }
+    .warning {
+      margin: 1.5rem 0;
+      padding: 1rem;
+      background: #450a0a;
+      border-left: 4px solid #f87171;
+      border-radius: 8px;
+    }
+    .warning p {
+      margin: 0;
+      color: #fecaca;
+    }
+    .warning strong {
+      color: #fca5a5;
+    }
+    pre {
+      margin: 1.5rem 0;
+      padding: 1rem;
+      background: #071114;
+      border: 1px solid #1f2937;
+      border-radius: 8px;
+      overflow-x: auto;
+    }
+    pre code {
+      color: #fbbf24;
+      background: none;
+      padding: 0;
+    }
+    footer {
+      margin-top: 3rem;
+      font-size: 0.9rem;
+      color: #9ca3af;
+      border-top: 1px solid #222;
+      padding-top: 1rem;
+    }
+    footer a {
+      color: #2dd4bf;
+    }
+    code {
+      color: #fbbf24;
+      background: rgba(251, 191, 36, 0.1);
+      padding: 0.1rem 0.3rem;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+
+<body>
+<main>
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <ol>
+      <li><a href="https://magichrist.github.io/">Magichrist</a></li>
+      <li><a href="https://magichrist.github.io/#projects">Projects</a></li>
+      <li aria-current="page">KamKatz</li>
+    </ol>
+  </nav>
+
+  <h1>KamKatz</h1>
+  <p class="tagline">Total CCTV assessment — discover, fingerprint, check, capture, replay.</p>
+
+  <div style="margin-bottom: 2rem;">
+    <span class="badge badge-python">Python 3.10+</span>
+    <span class="badge badge-tui">CLI + TUI</span>
+    <span class="badge badge-cctv">IP Camera · NVR · DVR</span>
+    <span class="badge badge-license">MIT license</span>
+  </div>
+
+  <p>
+    <strong>KamKatz</strong> is a local-first Python CLI/TUI for authorized assessment of IP cameras, NVRs, DVRs
+    and CCTV/VMS infrastructure — sharpened for Chinese CCTV brands such as Hikvision, Dahua, Tiandy and Uniview.
+    Scan a subnet or a single host, correlate what you find against a bundled vulnerability knowledge base,
+    capture and analyse the camera's traffic offline, replay it safely, and identify the model and firmware
+    behind it — with evidence for every claim.
+  </p>
+
+  <div class="links">
+    <a href="https://github.com/magichrist/KamKatz" target="_blank" rel="noopener">GitHub</a>
+    <a href="https://github.com/magichrist/KamKatz/blob/main/docs/UserHelp.md" target="_blank" rel="noopener">User Guide</a>
+  </div>
+
+  <div class="warning">
+    <p>
+      <strong>⚠️ Authorized use only:</strong> KamKatz is a security-assessment tool. Run it only on systems you own
+      or have explicit written permission to test. Its safety defaults are deliberate — credential testing is off
+      by default, state-changing checks require <code>--exploit</code>, and raw network replay is disabled outside
+      an approved lab profile.
+    </p>
+  </div>
+
+  <h2>Key Features</h2>
+  <ul>
+    <li><strong>Discovery &amp; fingerprinting</strong> — scan a subnet (<code>192.168.1.0/24</code>) or one host; camera-class devices are identified from evidence, with vendor hypotheses, confidence bands and alternatives — unknown devices stay honestly unidentified</li>
+    <li><strong>Vulnerability correlation</strong> — bundled checks and knowledge base, filterable by vendor or CVE (<code>--exploits --vendor Hikvision</code>); a matching CVE is reported as <em>possible</em>, not proof of vulnerability</li>
+    <li><strong>Vendor coverage</strong> — 22 bundled vendor profiles, including Hikvision, Dahua, Tiandy, Uniview, XiongMai (Sofia &amp; white-label), Axis, Bosch, Hanwha, Reolink and Vivotek</li>
+    <li><strong>Traffic capture &amp; analysis</strong> — bounded PCAPNG capture with preflight checks, then fully offline analysis: protocols, conversations, streams, RTP and findings; H.264/H.265 media reconstruction with an honest quality report</li>
+    <li><strong>Safe replay</strong> — deterministic offline replay by default, plus compare and semantic modes; raw packet replay is lab-only, allowlisted and audited, including denied attempts</li>
+    <li><strong>Camera operations</strong> — capabilities, stream inventory, live view, snapshots, read-only controls and PTZ status across vendor providers and ONVIF device I/O</li>
+    <li><strong>Firmware analysis</strong> — offline firmware inspection, SBOM generation and analysis, without touching the device</li>
+    <li><strong>Keyboard-first TUI</strong> — <code>./kamkatz.py --tui</code> for operators who live in the terminal, with Metasploit and other integrations detected at runtime</li>
+  </ul>
+
+  <h2>Quick Install</h2>
+  <div class="cta">
+    <code>git clone https://github.com/magichrist/KamKatz.git</code><br>
+    <code>cd KamKatz</code><br>
+    <code>python -m venv .venv &amp;&amp; source .venv/bin/activate</code><br>
+    <code>pip install -e .</code><br>
+    <code>python kamkatz.py --help</code>
+  </div>
+  <p>Requires Python 3.10+ with <code>httpx</code>, <code>PyYAML</code> and <code>rich</code>. Optional external tools are detected at runtime.</p>
+
+  <h2>The Five-Step Workflow</h2>
+  <pre><code>./kamkatz.py 192.168.1.0/24                  # 1. scan the network
+./kamkatz.py 192.168.1.103                   # 2. checks + exploits on one host
+./kamkatz.py capture start -i en0 --duration 5m -o /tmp/cam.pcapng 192.168.1.103
+./kamkatz.py traffic protocols /tmp/cam.pcapng
+./kamkatz.py replay offline /tmp/cam.pcapng  # 4. replay the saved traffic
+./kamkatz.py camera capabilities 192.168.1.103
+./kamkatz.py --tui                           # keyboard-first terminal UI</code></pre>
+
+  <h2>Who Is This For?</h2>
+  <p>
+    Security researchers, penetration testers and red teamers assessing camera networks — and anyone responsible
+    for a CCTV estate who wants evidence-backed answers about what their cameras are, what they're exposed to,
+    and what their traffic looks like, before someone less friendly asks the same questions.
+  </p>
+
+  <h2>More From Magichrist</h2>
+  <ul>
+    <li><a href="../Mayhem/">Mayhem — chaos engineering for Docker &amp; Podman</a></li>
+    <li><a href="../kali-mcp/">Kali MCP — 56 Kali Linux tools for AI agents</a></li>
+    <li><a href="../Portui/">Portui — macOS ports &amp; process explorer TUI</a></li>
+    <li><a href="../">All projects</a></li>
+  </ul>
+
+  <footer>
+    <p><a href="https://magichrist.github.io/">Magichrist</a> · Project: KamKatz · <a href="https://github.com/magichrist/KamKatz">GitHub</a> · <a href="https://github.com/magichrist/KamKatz/blob/main/docs/UserHelp.md">User Guide</a></p>
+  </footer>
+</main>
+</body>
+</html>
